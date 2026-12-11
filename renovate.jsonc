@@ -4,19 +4,19 @@
     "config:recommended",
     "schedule:weekends"
   ],
-  // "packageRules": [
-  //   {
-  //     "description": "Automatically merge minor and patch-level updates",
-  //     "matchUpdateTypes": [
-  //       "minor",
-  //       "patch",
-  //       "digest"
-  //     ],
-  //     "automerge": true,
-  //     // Force Renovate to not create a PR (but merge its branches directly), to avoid PR-related email spam
-  //     "automergeType": "branch"
-  //   }
-  // ],
+  "packageRules": [
+    {
+      "description": "Automatically merge minor and patch-level updates",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "automerge": true,
+      // Force Renovate to not create a PR (but merge its branches directly), to avoid PR-related email spam
+      "automergeType": "branch"
+    }
+  ],
   "labels": [
     "type:dependencies",
     "deptype:{{{manager}}}",
