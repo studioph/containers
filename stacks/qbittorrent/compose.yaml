@@ -40,6 +40,7 @@ services:
     container_name: qbt-backup
     restart: unless-stopped
     environment:
+      TZ: America/New_York
       AWS_S3_BUCKET_NAME: backup.containers.data
       AWS_S3_PATH: qbittorrent
       AWS_ACCESS_KEY_ID: ${BACKUP_S3_USER:-backup}
