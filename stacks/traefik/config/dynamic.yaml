@@ -12,4 +12,4 @@ http:
     apps:
       loadBalancer:
         servers:
-          - address: jellyfin:8096
+          - url: http://jellyfin:8096
