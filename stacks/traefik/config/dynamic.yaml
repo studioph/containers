@@ -13,3 +13,10 @@ http:
       loadBalancer:
         servers:
           - url: http://jellyfin:8096
+
+  middlewares:
+    apps-ratelimit:
+      rateLimit:
+        average: 100
+        period: 1s
+        burst: 200
