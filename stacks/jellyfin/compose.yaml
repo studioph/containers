@@ -19,9 +19,6 @@ services:
     restart: unless-stopped
     labels:
       - docker-volume-backup.stop-during-backup=jellyfin
-      - traefik.enable=true
-      - traefik.http.services.apps.loadbalancer.server.port=8096
-      - traefik.http.routers.apps.service=apps
     networks:
       - jellyfin
       - proxy

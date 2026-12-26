@@ -3,7 +3,13 @@ http:
     apps:
       rule: Host(`apps.studiop.page`)
       entrypoints: websecure
+      service: apps
       tls:
         certResolver: le-staging
         domains:
           - main: "apps.studiop.page"
+  services:
+    apps:
+      loadBalancer:
+        servers:
+          - address: jellyfin:8096
