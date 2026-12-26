@@ -118,7 +118,7 @@ services:
           memory: 1GiB
 
   db-backup:
-    image: docker.io/databack/mysql-backup:1.5.0
+    image: docker.io/databack/mysql-backup:1.5.1
     container_name: nextcloud-db-backup
     restart: unless-stopped
     command: backup
