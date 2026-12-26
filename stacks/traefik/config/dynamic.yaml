@@ -5,7 +5,7 @@ http:
       entrypoints: websecure
       service: apps
       tls:
-        certResolver: le-staging
+        certResolver: le-prod
         domains:
           - main: "apps.studiop.page"
   services:
