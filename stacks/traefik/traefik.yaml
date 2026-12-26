@@ -1,0 +1,37 @@
+# traefik.yml
+log:
+  level: DEBUG
+
+global:
+  sendAnonymousUsage: false
+  checkNewVersion: false
+
+api:
+  insecure: true
+entryPoints:
+  websecure:
+    address: ":443"
+
+providers:
+  docker:
+    exposedByDefault: false
+    network: proxy
+  file:
+    filename: /config/dynamic.yaml
+    watch: true
+
+certificatesResolvers:
+  le-prod:
+    acme:
+      email: servers@studiop.page
+      storage: /data/acme.json
+      dnsChallenge:
+        provider: route53
+  le-staging:
+    acme:
+      caServer: https://acme-staging-v02.api.letsencrypt.org/directory
+      email: servers@studiop.page
+      storage: /data/acme-staging.json
+      dnsChallenge:
+        provider: route53
+

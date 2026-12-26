@@ -1,0 +1,9 @@
+http:
+  routers:
+    apps:
+      rule: Host(`apps.studiop.page`)
+      entrypoints: websecure
+      tls:
+        certResolver: le-staging
+        domains:
+          - main: "apps.studiop.page"

@@ -19,8 +19,12 @@ services:
     restart: unless-stopped
     labels:
       - docker-volume-backup.stop-during-backup=jellyfin
+      - traefik.enable=true
+      - traefik.http.services.apps.loadbalancer.server.port=8096
+      - traefik.http.routers.apps.service=apps
     networks:
-      - jellyfin-net
+      - jellyfin
+      - proxy
     deploy:
       resources:
         limits:
@@ -43,11 +47,14 @@ services:
       AWS_ENDPOINT_PROTO: http
       BACKUP_EXCLUDE_REGEXP: '^/backup/data/metadata|^/backup/cache'
       BACKUP_STOP_DURING_BACKUP_LABEL: jellyfin
+      BACKUP_CRON_EXPRESSION: "0 4 * * *" # Daily at 4am
+      BACKUP_JITTER: 5s
+      BACKUP_RETENTION_DAYS: '30'
     volumes:
       - config:/backup:ro
       - /var/run/docker.sock:/var/run/docker.sock:ro
     networks:
-      - jellyfin-net
+      - jellyfin
     deploy:
       resources:
         reservations:
@@ -63,8 +70,11 @@ secrets:
      file: backup_s3.secret
 
 networks:
-  jellyfin-net:
+  jellyfin:
     name: jellyfin
+  proxy:
+    name: proxy
+    external: true
 
 volumes:
   config:
